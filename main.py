@@ -49,10 +49,8 @@ def main() -> None:
     # the same as an unset one, so the fallback to the working
     # directory never writes into a directory literally named " ".
     configured = (os.environ.get("MAKEFUN_OUTPUT_DIR") or "").strip()
-    out_dir = configured or os.getcwd()
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+    out_dir = configured or "/output"
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(LINE + "\n")
 
 
